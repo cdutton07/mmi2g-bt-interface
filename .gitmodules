@@ -1,0 +1,6 @@
+[submodule "lib/arduino-audio-tools"]
+	path = lib/arduino-audio-tools
+	url = https://github.com/pschatzmann/arduino-audio-tools.git
+[submodule "lib/ESP32-A2DP"]
+	path = lib/ESP32-A2DP
+	url = https://github.com/pschatzmann/ESP32-A2DP.git
