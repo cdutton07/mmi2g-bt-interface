@@ -18,6 +18,8 @@ class AapEmulator {
     ReadChecksum,
   };
 
+  uint8_t echo[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00};
+
   void processByte(uint8_t byte);
   void processFrame();
   void handleMode0(const uint8_t* payload, size_t payloadLength);

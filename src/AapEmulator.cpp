@@ -168,6 +168,9 @@ void AapEmulator::handleMode4(const uint8_t* payload, size_t payloadLength) {
   const size_t paramsLength = payloadLength > 2 ? payloadLength - 2 : 0;
 
   switch (command) {
+    case 0x0002:
+      sendFrame(0x04, 0x0003, echo, sizeof(echo));
+      break;
     case 0x0014:
       sendTextResponse(0x04, 0x0015, BluetoothManager::instance().getSourceName());
       break;
