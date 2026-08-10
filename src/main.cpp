@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-#include "app/AppManager.h"
+#include "AppManager.h"
 
 AppManager appManager;
 

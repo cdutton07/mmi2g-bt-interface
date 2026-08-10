@@ -1,6 +1,6 @@
 #include "ControlTranslator.h"
 
-#include "../bt/BluetoothManager.h"
+#include "BluetoothManager.h"
 
 void ControlTranslator::begin() {
   if (initialized) return;

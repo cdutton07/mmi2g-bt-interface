@@ -1,15 +1,15 @@
 #include "AppManager.h"
 
-#include "../bt/BluetoothManager.h"
-#include "../audio/AudioOutputManager.h"
-#include "../aap/AapEmulator.h"
-#include "../controls/ControlTranslator.h"
-#include "../config/HardwarePins.h"
+#include "BluetoothManager.h"
+#include "AudioOutputManager.h"
+#include "AapEmulator.h"
+#include "ControlTranslator.h"
+#include "HardwarePins.h"
 
 namespace {
-AudioOutputManager& audioOutputManager = AudioOutputManager::instance();
-AapEmulator aapEmulator;
-ControlTranslator controlTranslator;
+  AudioOutputManager& audioOutputManager = AudioOutputManager::instance();
+  AapEmulator aapEmulator;
+  ControlTranslator controlTranslator;
 }
 
 void AppManager::begin() {
@@ -42,14 +42,22 @@ void AppManager::loop() {
     printStatus();
   }
 
-  if (millis() % 1000 < 500) {
-    if (!ledState) {
-      ledState = true;
-      digitalWrite(hardware_pins::kStatusLedPin, LOW);
+  if (BluetoothManager::instance().getConnectionStateString() == "Connected") {
+    if (BluetoothManager::instance().getAudioStateString() == "Started") {
+      if (millis() % 1000 < 500) {
+        if (!ledState) {
+        ledState = true;
+          digitalWrite(hardware_pins::kStatusLedPin, LOW);
+        }
+      } else if (ledState) {
+        ledState = false;
+        digitalWrite(hardware_pins::kStatusLedPin, HIGH);
+      }
+    } else {
+      digitalWrite(hardware_pins::kStatusLedPin, HIGH);
     }
-  } else if (ledState) {
-    ledState = false;
-    digitalWrite(hardware_pins::kStatusLedPin, HIGH);
+  } else {
+    digitalWrite(hardware_pins::kStatusLedPin, LOW);
   }
 }
 

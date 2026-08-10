@@ -1,6 +1,7 @@
 #include "AudioOutputManager.h"
 
 #include "AudioOutputConfig.h"
+#include "HardwarePins.h"
 
 AudioOutputManager* AudioOutputManager::s_instance = nullptr;
 
@@ -34,10 +35,11 @@ void AudioOutputManager::begin() {
   }
 
   i2s_pin_config_t pin_config = {};
-  pin_config.bck_io_num = audio_config::kI2sBclkPin;
-  pin_config.ws_io_num = audio_config::kI2sLrckPin;
-  pin_config.data_out_num = audio_config::kI2sDataPin;
-  pin_config.data_in_num = I2S_PIN_NO_CHANGE;
+  pin_config.bck_io_num = hardware_pins::kI2sBclkPin;
+  pin_config.ws_io_num = hardware_pins::kI2sWSPin;
+  pin_config.data_out_num = hardware_pins::kI2sDataPin;
+  pin_config.data_in_num = I2S_PIN_NO_CHANGE; // Data input is not used
+  pin_config.mck_io_num = I2S_PIN_NO_CHANGE;  // MCLK is not used
 
   if (i2s_set_pin(I2S_NUM_0, &pin_config) != ESP_OK) {
     Serial.println("I2S pin setup failed");
